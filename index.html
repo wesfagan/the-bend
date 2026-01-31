@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Bend: Allocator Field Manual v9</title>
+    <title>The Bend: Allocator Field Manual</title>
     <style>
         :root {
             --primary: #1a365d;
@@ -174,10 +174,67 @@
         .no-go-box { background: #fff5f5; border-color: var(--danger); }
         .no-go-box h4 { color: var(--danger); }
         
-        @media (max-width: 600px) {
+        /* Ensure images are responsive */
+        img { max-width: 100%; height: auto; }
+
+        /* Make grids and tables horizontally scrollable when needed */
+        .table-wrapper { overflow-x: auto; }
+
+        /* Mobile Responsive - graceful degradation */
+        @media (max-width: 768px) {
+            body {
+                padding: 25px 18px;
+            }
+
+            .cover {
+                padding: 40px 20px;
+            }
+
+            .cover h1 {
+                font-size: 2em;
+            }
+
+            h1 { font-size: 1.8em; }
+            h2 { font-size: 1.4em; }
+
+            /* Stack two-column layouts */
             .decision-matrix { grid-template-columns: 1fr; }
+
+            /* Tables scroll horizontally instead of breaking */
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            /* Allow flex items to wrap naturally */
+            nav.toc div[style*="display: flex"] {
+                flex-wrap: wrap;
+            }
         }
-        
+
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            .cover h1 {
+                font-size: 1.6em;
+            }
+
+            .cover .subtitle {
+                font-size: 1em;
+            }
+
+            h1 { font-size: 1.5em; }
+            h2 { font-size: 1.25em; }
+            h3 { font-size: 1.1em; }
+
+            .callout, .key-takeaway {
+                padding: 15px 18px;
+            }
+        }
+
         ul, ol { margin-bottom: 1.25em; padding-left: 1.5em; }
         li { margin-bottom: 0.5em; }
         
@@ -279,22 +336,23 @@
 
 <p><strong>What this document does not do:</strong> It does not cheerlead. It does not resolve uncertainty artificially. It does not pretend that saying "yes" is obviously correct. Saying "no" may be equally rational depending on your return requirements, liquidity needs, and competitive alternatives.</p>
 
-<table>
-    <thead>
-        <tr><th>If You Want To...</th><th>Go To...</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>Understand the thesis quickly</td><td>Part 1: Executive Thesis</td></tr>
-        <tr><td>See exactly where this is</td><td>Part 2: Site Reality</td></tr>
-        <tr><td>Understand the development program</td><td>Part 3: What's Planned</td></tr>
-        <tr><td>See where we are in the cycle</td><td>Part 4: Peer-City Comparisons</td></tr>
-        <tr><td>Understand access by check size</td><td>Part 5: Check Size to Access</td></tr>
-        <tr><td>Understand risks and failure modes</td><td>Part 6: Risks</td></tr>
-        <tr><td>See how these opportunities read before they worked</td><td>Part 7: Historical Perspectives</td></tr>
-        <tr><td>Decide if this is worth it</td><td>Part 8: The Decision</td></tr>
-        <tr><td>Know what to validate next</td><td>Part 9: Confirmations to Seek</td></tr>
-    </tbody>
-</table>
+<nav class="toc" style="margin: 30px 0; padding: 25px 30px; background: #f8fafc; border-left: 4px solid var(--primary);">
+    <h3 style="margin-top: 0; margin-bottom: 20px; font-size: 1.1em; color: var(--primary);">Contents</h3>
+    <div style="font-size: 0.95em; line-height: 2.4;">
+        <div style="display: flex;"><span style="white-space: nowrap;"><strong>Part 1</strong> &nbsp;Executive Thesis</span><span style="flex: 1; border-bottom: 1px dotted #cbd5e0; margin: 0 10px 6px 10px;"></span><span style="color: var(--muted); white-space: nowrap;">The bet in plain English</span></div>
+        <div style="display: flex;"><span style="white-space: nowrap;"><strong>Part 2</strong> &nbsp;Site Reality</span><span style="flex: 1; border-bottom: 1px dotted #cbd5e0; margin: 0 10px 6px 10px;"></span><span style="color: var(--muted); white-space: nowrap;">Location, adjacencies, current state</span></div>
+        <div style="display: flex;"><span style="white-space: nowrap;"><strong>Part 3</strong> &nbsp;What's Planned</span><span style="flex: 1; border-bottom: 1px dotted #cbd5e0; margin: 0 10px 6px 10px;"></span><span style="color: var(--muted); white-space: nowrap;">Development program and phasing</span></div>
+        <div style="display: flex;"><span style="white-space: nowrap;"><strong>Part 4</strong> &nbsp;Peer-City Comparisons</span><span style="flex: 1; border-bottom: 1px dotted #cbd5e0; margin: 0 10px 6px 10px;"></span><span style="color: var(--muted); white-space: nowrap;">Harbor Point, Durham, Cincinnati</span></div>
+        <div style="display: flex;"><span style="white-space: nowrap;"><strong>Part 5</strong> &nbsp;Check Size to Access</span><span style="flex: 1; border-bottom: 1px dotted #cbd5e0; margin: 0 10px 6px 10px;"></span><span style="color: var(--muted); white-space: nowrap;">What capital unlocks which doors</span></div>
+        <div style="display: flex;"><span style="white-space: nowrap;"><strong>Part 6</strong> &nbsp;Risks and Failure Modes</span><span style="flex: 1; border-bottom: 1px dotted #cbd5e0; margin: 0 10px 6px 10px;"></span><span style="color: var(--muted); white-space: nowrap;">What could go wrong</span></div>
+        <div style="display: flex;"><span style="white-space: nowrap;"><strong>Part 7</strong> &nbsp;Historical Perspectives</span><span style="flex: 1; border-bottom: 1px dotted #cbd5e0; margin: 0 10px 6px 10px;"></span><span style="color: var(--muted); white-space: nowrap;">How these read before they worked</span></div>
+        <div style="display: flex;"><span style="white-space: nowrap;"><strong>Part 8</strong> &nbsp;The Decision</span><span style="flex: 1; border-bottom: 1px dotted #cbd5e0; margin: 0 10px 6px 10px;"></span><span style="color: var(--muted); white-space: nowrap;">Is it worth it?</span></div>
+        <div style="display: flex;"><span style="white-space: nowrap;"><strong>Part 9</strong> &nbsp;Confirmations to Seek</span><span style="flex: 1; border-bottom: 1px dotted #cbd5e0; margin: 0 10px 6px 10px;"></span><span style="color: var(--muted); white-space: nowrap;">Next steps for diligence</span></div>
+    </div>
+</nav>
+
+
+
 
 <div class="section-break"></div>
 
@@ -311,43 +369,90 @@
     <p>Across peer-city redevelopments - Harbor Point (Stamford), American Tobacco Campus (Durham), Over-the-Rhine (Cincinnati) - those who entered during infrastructure phases captured the value creation. Institutional buyers arrived only after stabilization and paid 2-3x higher prices. The Bend's infrastructure phase is happening <em>right now</em>. See Part 4 for detailed peer-city comparison.</p>
 </div>
 
-<div class="verified-box">
-    <h4>Key Verified Figures (From Primary Sources)</h4>
-    <table>
-        <thead>
-            <tr><th>Metric</th><th>Value</th><th>Source</th></tr>
-        </thead>
-        <tbody>
-            <tr><td>Total Site</td><td>120 acres</td><td>Hill Partners Brochure</td></tr>
-            <tr><td>Riverfront</td><td>3,000 linear feet</td><td>Hill Partners</td></tr>
-            <tr><td>Office Space</td><td>700,000+ SF GLA</td><td>Master Plan (Hill Partners)</td></tr>
-            <tr><td>Retail</td><td>272,011 SF GLA</td><td>Master Plan (Hill Partners)</td></tr>
-            <tr><td>Entertainment</td><td>28,665 SF GLA</td><td>Master Plan (Hill Partners)</td></tr>
-            <tr><td>Residential</td><td>450+ units</td><td>Master Plan (Hill Partners)</td></tr>
-            <tr><td>Hotel</td><td>250+ keys</td><td>Master Plan (Hill Partners)</td></tr>
-            <tr><td>Marina</td><td>300 slips</td><td>Master Plan (Hill Partners)</td></tr>
-            <tr><td>TIF Commitment</td><td>$115 million</td><td>One Westside TIF Documentation</td></tr>
-            <tr><td>Adjacent HUD Grant</td><td>$50 million</td><td>EJP Consulting / HUD Choice Neighborhoods</td></tr>
-            <tr><td>NOVONIX Investment</td><td>$160 million / 300 jobs</td><td>Developer materials</td></tr>
-        </tbody>
-    </table>
+<div style="border: 1px solid #e2e8f0; padding: 25px; margin: 25px 0; background: white;">
+    <h4 style="color: var(--primary); margin-top: 0; margin-bottom: 5px; font-size: 1em;">KEY VERIFIED FIGURES</h4>
+    <p style="font-size: 0.8em; color: var(--muted); margin-bottom: 20px; margin-top: 0;">Source: Hill Partners marketing materials; One Westside TIF documentation</p>
+    
+    <!-- Headline metrics in a row -->
+    <div style="display: flex; justify-content: space-between; margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid #e2e8f0;">
+        <div>
+            <span style="font-size: 2.2em; font-weight: bold; color: var(--primary);">120</span>
+            <span style="font-size: 0.9em; color: var(--muted);"> acres</span>
+        </div>
+        <div>
+            <span style="font-size: 2.2em; font-weight: bold; color: var(--primary);">3,000</span>
+            <span style="font-size: 0.9em; color: var(--muted);"> linear ft riverfront</span>
+        </div>
+        <div>
+            <span style="font-size: 2.2em; font-weight: bold; color: var(--primary);">$115M</span>
+            <span style="font-size: 0.9em; color: var(--muted);"> TIF (3rd largest in TN)</span>
+        </div>
+    </div>
+    
+    <!-- Program in simple two-column grid with proper alignment -->
+    <div style="font-size: 0.9em;">
+        <div style="font-weight: 600; color: var(--primary); margin-bottom: 12px;">Planned Program</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px 50px;">
+            <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dotted #e2e8f0;">
+                <span>Office</span>
+                <span style="font-weight: 600;">700,000+ SF</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dotted #e2e8f0;">
+                <span>Residential</span>
+                <span style="font-weight: 600;">450+ units</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dotted #e2e8f0;">
+                <span>Retail</span>
+                <span style="font-weight: 600;">272,011 SF</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dotted #e2e8f0;">
+                <span>Hotel</span>
+                <span style="font-weight: 600;">250+ keys</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dotted #e2e8f0;">
+                <span>Entertainment</span>
+                <span style="font-weight: 600;">28,665 SF</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dotted #e2e8f0;">
+                <span>Marina</span>
+                <span style="font-weight: 600;">300 slips</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Adjacent commitments -->
+    <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #e2e8f0; font-size: 0.85em; color: var(--muted);">
+        <strong style="color: var(--text);">Adjacent:</strong> $50M HUD Grant (Westside Evolves) &nbsp;|&nbsp; <strong style="color: var(--text);">Anchor:</strong> NOVONIX ($160M facility, 300 jobs)
+    </div>
 </div>
+</div>
+
 
 <h2>What Must Be True for This to Work</h2>
 
 <p><strong>1. Chattanooga's growth trajectory continues.</strong> The metro area has grown 4.1% since 2020. In-migration ratio is 3.06:1 (highest in Tennessee). Growth degradation affects returns on a gradient:</p>
 
-<div class="callout warning" style="margin: 15px 0; padding: 15px 20px;">
-    <table style="margin: 0; font-size: 0.9em;">
-        <thead>
-            <tr><th style="width: 25%;">Growth Scenario</th><th style="width: 40%;">Impact on Thesis</th><th>Implication for Capital</th></tr>
-        </thead>
-        <tbody>
-            <tr><td><strong>Slowing growth</strong><br><span style="color: #718096; font-size: 0.85em;">1-2% annual vs. 4%+</span></td><td>Returns compress. Absorption slows. Phases 2-3 delayed 12-24 months.</td><td>Extended hold; acceptable if basis is right</td></tr>
-            <tr><td><strong>Stagnation</strong><br><span style="color: #718096; font-size: 0.85em;">0-1% annual; neutral migration</span></td><td>Timelines extend significantly. Rent growth flattens. Developer stress possible.</td><td>Returns approach cost of capital; late phases at risk</td></tr>
-            <tr><td><strong>Sustained reversal</strong><br><span style="color: #718096; font-size: 0.85em;">Negative growth 2+ years</span></td><td>Thesis fails. Demand drivers collapse. Project stalls or restructures.</td><td>Capital logic breaks; exit becomes primary concern</td></tr>
-        </tbody>
-    </table>
+<div style="margin: 20px 0; border: 1px solid #e2e8f0; border-radius: 4px; overflow: hidden;">
+    <div style="display: grid; grid-template-columns: 25% 40% 35%; background: var(--primary); color: white; font-size: 0.85em; font-weight: bold; text-transform: uppercase; letter-spacing: 0.03em;">
+        <div style="padding: 12px 15px;">Growth Scenario</div>
+        <div style="padding: 12px 15px; border-left: 1px solid rgba(255,255,255,0.2);">Impact on Thesis</div>
+        <div style="padding: 12px 15px; border-left: 1px solid rgba(255,255,255,0.2);">Implication for Capital</div>
+    </div>
+    <div style="display: grid; grid-template-columns: 25% 40% 35%; font-size: 0.9em; border-bottom: 1px solid #e2e8f0;">
+        <div style="padding: 12px 15px; background: #f7fafc;"><strong>Slowing growth</strong><br><span style="color: #718096; font-size: 0.85em;">1-2% annual vs. 4%+</span></div>
+        <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">Returns compress. Absorption slows. Phases 2-3 delayed 12-24 months.</div>
+        <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">Extended hold; acceptable if basis is right</div>
+    </div>
+    <div style="display: grid; grid-template-columns: 25% 40% 35%; font-size: 0.9em; border-bottom: 1px solid #e2e8f0; background: #fafafa;">
+        <div style="padding: 12px 15px; background: #f7fafc;"><strong>Stagnation</strong><br><span style="color: #718096; font-size: 0.85em;">0-1% annual; neutral migration</span></div>
+        <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">Timelines extend significantly. Rent growth flattens. Developer stress possible.</div>
+        <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">Returns approach cost of capital; late phases at risk</div>
+    </div>
+    <div style="display: grid; grid-template-columns: 25% 40% 35%; font-size: 0.9em;">
+        <div style="padding: 12px 15px; background: #f7fafc;"><strong>Sustained reversal</strong><br><span style="color: #718096; font-size: 0.85em;">Negative growth 2+ years</span></div>
+        <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">Thesis fails. Demand drivers collapse. Project stalls or restructures.</div>
+        <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">Capital logic breaks; exit becomes primary concern</div>
+    </div>
 </div>
 
 <p><strong>2. The developer executes Phase 1 successfully.</strong> Urban Story Ventures has deployed $500+ million since 2018. But developers can fail - Harbor Point's original developer (Antares) went bankrupt in 2008.</p>
@@ -482,94 +587,75 @@
 
 <h2>Key Players and Capital Commitment</h2>
 
-<p>Understanding who committed capital—and when—establishes credibility. The following visualization shows the progression from public infrastructure commitment through private development execution.</p>
+<p>Understanding who committed capital—and when—establishes credibility. The stack below shows the progression: public infrastructure commitment enabled private development, which attracted anchor tenants that validate demand.</p>
 
-<div class="diagram">
-    <div class="diagram-title">Credibility Stack: Who's In and When They Committed</div>
-    <div class="diagram-subtitle">Public commitment enables private execution; anchor tenants validate demand</div>
-    <svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg">
-        <!-- Foundation Layer: Public Commitment -->
-        <g transform="translate(50, 320)">
-            <rect x="0" y="0" width="700" height="80" fill="#1a365d" rx="4"/>
-            <text x="350" y="25" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="white">PUBLIC COMMITMENT (Foundation)</text>
-            <line x1="20" y1="35" x2="680" y2="35" stroke="#4a5568" stroke-width="1"/>
-            <g font-family="Arial" font-size="11" fill="#bee3f8">
-                <text x="95" y="55"><tspan font-weight="bold" fill="white">$115M TIF</tspan></text>
-                <text x="95" y="70">3rd largest in TN history</text>
-                <text x="290" y="55"><tspan font-weight="bold" fill="white">Opportunity Zone</tspan></text>
-                <text x="290" y="70">Capital gains deferral</text>
-                <text x="485" y="55"><tspan font-weight="bold" fill="white">$50M HUD Grant</tspan></text>
-                <text x="485" y="70">Adjacent Westside (1,159 units)</text>
-            </g>
-        </g>
-        
-        <!-- Development Layer -->
-        <g transform="translate(100, 200)">
-            <rect x="0" y="0" width="600" height="100" fill="#2c5282" rx="4"/>
-            <text x="300" y="25" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="white">DEVELOPMENT EXECUTION (Private Capital)</text>
-            <line x1="20" y1="38" x2="580" y2="38" stroke="#4a5568" stroke-width="1"/>
-            <g font-family="Arial" font-size="10">
-                <g transform="translate(30, 50)">
-                    <text fill="#bee3f8" font-weight="bold">Urban Story Ventures</text>
-                    <text fill="#a0aec0" y="14">Lead Developer</text>
-                    <text fill="#a0aec0" y="28">$500M+ deployed since 2018</text>
-                    <text fill="#a0aec0" y="42">Controls ~3M SF in Chattanooga</text>
-                </g>
-                <g transform="translate(220, 50)">
-                    <text fill="#bee3f8" font-weight="bold">Hill Partners, Inc.</text>
-                    <text fill="#a0aec0" y="14">Retail Development Partner</text>
-                    <text fill="#a0aec0" y="28">40+ years | 20M+ SF | 29 states</text>
-                    <text fill="#a0aec0" y="42">Joined December 2023</text>
-                </g>
-                <g transform="translate(420, 50)">
-                    <text fill="#bee3f8" font-weight="bold">Dover, Kohl & Partners</text>
-                    <text fill="#a0aec0" y="14">Master Planning</text>
-                    <text fill="#a0aec0" y="28">National New Urbanism leader</text>
-                    <text fill="#a0aec0" y="42">Also designed Westside plan</text>
-                </g>
-            </g>
-        </g>
-        
-        <!-- Validation Layer -->
-        <g transform="translate(150, 100)">
-            <rect x="0" y="0" width="500" height="80" fill="#38a169" rx="4"/>
-            <text x="250" y="22" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle" fill="white">DEMAND VALIDATION (Anchor Commitment)</text>
-            <line x1="20" y1="32" x2="480" y2="32" stroke="#276749" stroke-width="1"/>
-            <g font-family="Arial" font-size="10" transform="translate(25, 48)">
-                <text fill="white" font-weight="bold">NOVONIX</text>
-                <text fill="#c6f6d5" x="70">$160M facility | 300 jobs | Battery materials manufacturing | Operational</text>
-            </g>
-            <g font-family="Arial" font-size="10" transform="translate(25, 66)">
-                <text fill="white" font-weight="bold">Arcadis</text>
-                <text fill="#c6f6d5" x="70">Retail master planning | Global design consultancy</text>
-            </g>
-        </g>
-        
-        <!-- Arrow annotations -->
-        <g font-family="Arial" font-size="9" fill="#718096">
-            <text x="760" y="360" text-anchor="end">Committed first</text>
-            <text x="760" y="250" text-anchor="end">Enabled by public</text>
-            <text x="760" y="140" text-anchor="end">Validates demand</text>
-            <path d="M 755 350 L 755 150" stroke="#cbd5e0" stroke-width="1" fill="none" marker-end="url(#arrowhead)"/>
-        </g>
-        <defs>
-            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-                <polygon points="0 0, 10 3.5, 0 7" fill="#cbd5e0"/>
-            </marker>
-        </defs>
-        
-        <!-- Title row showing commitment level -->
-        <g transform="translate(50, 30)">
-            <text font-family="Arial" font-size="10" fill="#718096">COMMITMENT SEQUENCE</text>
-            <text x="0" y="20" font-family="Arial" font-size="9" fill="#a0aec0">Public capital de-risked the site → Private developers committed → Anchor tenants validated demand</text>
-        </g>
-    </svg>
+<div style="margin: 30px 0;">
+    <div style="text-align: center; margin-bottom: 20px;">
+        <div style="font-weight: bold; color: var(--primary);">Credibility Stack: Who's In and When They Committed</div>
+        <div style="font-size: 0.85em; color: var(--muted);">Public commitment enables private execution; anchor tenants validate demand</div>
+    </div>
+    
+    <!-- Top: Demand Validation -->
+    <div style="background: #38a169; color: white; padding: 20px 25px; margin: 0 60px 4px 60px; border-radius: 4px;">
+        <div style="font-weight: bold; font-size: 0.9em; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.05em;">Demand Validation (Anchor Commitment)</div>
+        <div style="display: flex; gap: 40px; font-size: 0.9em;">
+            <div><strong>NOVONIX</strong> — $160M facility | 300 jobs | Battery materials | Operational</div>
+            <div><strong>Arcadis</strong> — Retail master planning | Global design consultancy</div>
+        </div>
+    </div>
+    
+    <!-- Middle: Development Execution -->
+    <div style="background: #2c5282; color: white; padding: 20px 25px; margin: 0 30px 4px 30px; border-radius: 4px;">
+        <div style="font-weight: bold; font-size: 0.9em; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.05em;">Development Execution (Private Capital)</div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; font-size: 0.85em;">
+            <div>
+                <div style="color: #bee3f8; font-weight: bold;">Urban Story Ventures</div>
+                <div style="color: #a0aec0;">Lead Developer</div>
+                <div style="color: #a0aec0;">$500M+ deployed since 2018</div>
+            </div>
+            <div>
+                <div style="color: #bee3f8; font-weight: bold;">Hill Partners, Inc.</div>
+                <div style="color: #a0aec0;">Retail Development Partner</div>
+                <div style="color: #a0aec0;">40+ years | 20M+ SF | 29 states</div>
+            </div>
+            <div>
+                <div style="color: #bee3f8; font-weight: bold;">Dover, Kohl & Partners</div>
+                <div style="color: #a0aec0;">Master Planning</div>
+                <div style="color: #a0aec0;">National New Urbanism leader</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bottom: Public Commitment -->
+    <div style="background: #1a365d; color: white; padding: 20px 25px; border-radius: 4px;">
+        <div style="font-weight: bold; font-size: 0.9em; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.05em;">Public Commitment (Foundation)</div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; font-size: 0.85em;">
+            <div>
+                <div style="color: white; font-weight: bold;">$115M TIF</div>
+                <div style="color: #bee3f8;">3rd largest in TN history</div>
+            </div>
+            <div>
+                <div style="color: white; font-weight: bold;">Opportunity Zone</div>
+                <div style="color: #bee3f8;">Capital gains deferral</div>
+            </div>
+            <div>
+                <div style="color: white; font-weight: bold;">$50M HUD Grant</div>
+                <div style="color: #bee3f8;">Adjacent Westside (1,159 units)</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Arrow annotation -->
+    <div style="text-align: right; margin-top: 10px; font-size: 0.8em; color: var(--muted);">
+        ↑ Committed first → Enabled by public → Validates demand
+    </div>
 </div>
 
 <div class="term-definition">
     <strong>TIF (Tax Increment Financing)</strong> = A public financing tool where future property tax increases pay for current infrastructure. The city "freezes" the property's assessed value at today's level. As development increases the value, the tax revenue above the frozen base (the "increment") reimburses infrastructure costs. At The Bend, $115 million in infrastructure will be funded this way—the third-largest TIF in Tennessee history. This represents meaningful public commitment.
 </div>
 <p class="source-note">Sources: One Westside TIF documentation; EJP Consulting Group; HUD Choice Neighborhoods program; Congress for New Urbanism (December 2025); Hill Partners, Inc.</p>
+
 
 <h2>Adjacent Development: The Westside Connection</h2>
 
@@ -713,160 +799,119 @@
 
 <h2>Who Made Money at Harbor Point (and When)</h2>
 
-<p>The table format obscures what matters most: <em>timing</em>. The following timeline shows how value accrued across development phases—and who captured it.</p>
+<p>The key insight is <em>timing</em>. The timeline below shows who entered when—and what happened to them.</p>
 
-<div class="diagram">
-    <div class="diagram-title">Harbor Point Value Creation Timeline</div>
-    <div class="diagram-subtitle">Entry timing determined returns; early risk-takers captured outsized value</div>
-    <svg viewBox="0 0 850 380" xmlns="http://www.w3.org/2000/svg">
-        <!-- Year axis -->
-        <g transform="translate(50, 320)">
-            <line x1="0" y1="0" x2="750" y2="0" stroke="#4a5568" stroke-width="2"/>
-            <g font-family="Arial" font-size="11" fill="#718096">
-                <text x="0" y="20" text-anchor="middle">2002</text>
-                <text x="125" y="20" text-anchor="middle">2005</text>
-                <text x="187" y="20" text-anchor="middle">2007</text>
-                <text x="218" y="20" text-anchor="middle">2008</text>
-                <text x="280" y="20" text-anchor="middle">2010</text>
-                <text x="470" y="20" text-anchor="middle">2014</text>
-                <text x="560" y="20" text-anchor="middle">2016</text>
-                <text x="720" y="20" text-anchor="middle">2020+</text>
-            </g>
-            <!-- Tick marks -->
-            <g stroke="#4a5568" stroke-width="1">
-                <line x1="0" y1="0" x2="0" y2="8"/>
-                <line x1="125" y1="0" x2="125" y2="8"/>
-                <line x1="187" y1="0" x2="187" y2="8"/>
-                <line x1="218" y1="0" x2="218" y2="8"/>
-                <line x1="280" y1="0" x2="280" y2="8"/>
-                <line x1="470" y1="0" x2="470" y2="8"/>
-                <line x1="560" y1="0" x2="560" y2="8"/>
-                <line x1="720" y1="0" x2="720" y2="8"/>
-            </g>
-        </g>
-        
-        <!-- Phase bands -->
-        <!-- Planning Phase: 2002-2007 -->
-        <g transform="translate(50, 80)">
-            <rect x="0" y="0" width="187" height="220" fill="#e53e3e" fill-opacity="0.15" stroke="#e53e3e" stroke-width="1" stroke-dasharray="4,2"/>
-            <text x="93" y="20" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="#c53030">PLANNING</text>
-            <text x="93" y="35" font-family="Arial" font-size="9" text-anchor="middle" fill="#718096">2002-2007</text>
-            
-            <!-- Antares box -->
-            <g transform="translate(15, 55)">
-                <rect x="0" y="0" width="155" height="65" fill="#fed7d7" stroke="#c53030" stroke-width="1" rx="3"/>
-                <text x="77" y="18" font-family="Arial" font-size="10" font-weight="bold" text-anchor="middle" fill="#c53030">Antares</text>
-                <text x="77" y="32" font-family="Arial" font-size="9" text-anchor="middle" fill="#4a5568">Original Developer</text>
-                <line x1="10" y1="40" x2="145" y2="40" stroke="#e2e8f0" stroke-width="1"/>
-                <text x="77" y="54" font-family="Arial" font-size="8" text-anchor="middle" fill="#718096">Assembled vision, entitlements</text>
-            </g>
-            
-            <!-- Failure marker -->
-            <g transform="translate(93, 140)">
-                <text x="0" y="0" font-family="Arial" font-size="22" text-anchor="middle" fill="#c53030">✗</text>
-                <text x="0" y="18" font-family="Arial" font-size="8" text-anchor="middle" fill="#c53030">Overleveraged</text>
-                <text x="0" y="28" font-family="Arial" font-size="8" text-anchor="middle" fill="#c53030">Failed in GFC</text>
-            </g>
-        </g>
-        
-        <!-- Distress/Opportunity: 2008 (narrow band) -->
-        <g transform="translate(237, 80)">
-            <rect x="0" y="0" width="43" height="220" fill="#ecc94b" fill-opacity="0.25" stroke="#d69e2e" stroke-width="2"/>
-            <text x="21" y="20" font-family="Arial" font-size="10" font-weight="bold" text-anchor="middle" fill="#975a16">DISTRESS</text>
-            <text x="21" y="33" font-family="Arial" font-size="8" text-anchor="middle" fill="#718096">2008</text>
-            
-            <!-- BLT Entry arrow -->
-            <g transform="translate(21, 60)">
-                <polygon points="0,-15 10,5 -10,5" fill="#d69e2e"/>
-                <text x="0" y="25" font-family="Arial" font-size="9" font-weight="bold" text-anchor="middle" fill="#975a16">BLT</text>
-                <text x="0" y="36" font-family="Arial" font-size="7" text-anchor="middle" fill="#718096">Enters</text>
-            </g>
-        </g>
-        
-        <!-- Infrastructure: 2008-2010 -->
-        <g transform="translate(280, 80)">
-            <rect x="0" y="0" width="100" height="220" fill="#38a169" fill-opacity="0.15" stroke="#38a169" stroke-width="1"/>
-            <text x="50" y="20" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="#276749">INFRASTRUCTURE</text>
-            <text x="50" y="35" font-family="Arial" font-size="9" text-anchor="middle" fill="#718096">2008-2010</text>
-            
-            <!-- BLT value capture -->
-            <g transform="translate(10, 55)">
-                <rect x="0" y="0" width="80" height="55" fill="#c6f6d5" stroke="#276749" stroke-width="1" rx="3"/>
-                <text x="40" y="16" font-family="Arial" font-size="9" font-weight="bold" text-anchor="middle" fill="#276749">BLT Captures</text>
-                <line x1="8" y1="24" x2="72" y2="24" stroke="#9ae6b4" stroke-width="1"/>
-                <text x="40" y="37" font-family="Arial" font-size="8" text-anchor="middle" fill="#4a5568">Roads, utilities</text>
-                <text x="40" y="48" font-family="Arial" font-size="8" text-anchor="middle" fill="#4a5568">Land value ↑</text>
-            </g>
-        </g>
-        
-        <!-- Vertical Development: 2010-2016 -->
-        <g transform="translate(380, 80)">
-            <rect x="0" y="0" width="180" height="220" fill="#3182ce" fill-opacity="0.15" stroke="#3182ce" stroke-width="1"/>
-            <text x="90" y="20" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="#2b6cb0">VERTICAL DEVELOPMENT</text>
-            <text x="90" y="35" font-family="Arial" font-size="9" text-anchor="middle" fill="#718096">2010-2016</text>
-            
-            <!-- BLT + LP value capture -->
-            <g transform="translate(15, 55)">
-                <rect x="0" y="0" width="150" height="75" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1" rx="3"/>
-                <text x="75" y="16" font-family="Arial" font-size="9" font-weight="bold" text-anchor="middle" fill="#2b6cb0">BLT (GP) + LP Investors</text>
-                <line x1="10" y1="24" x2="140" y2="24" stroke="#90cdf4" stroke-width="1"/>
-                <text x="75" y="38" font-family="Arial" font-size="8" text-anchor="middle" fill="#4a5568">Built 4,000+ units</text>
-                <text x="75" y="50" font-family="Arial" font-size="8" text-anchor="middle" fill="#4a5568">GP: fees + promote</text>
-                <text x="75" y="62" font-family="Arial" font-size="8" text-anchor="middle" fill="#4a5568">LP: development returns</text>
-            </g>
-        </g>
-        
-        <!-- Institutional Entry: 2016+ -->
-        <g transform="translate(560, 80)">
-            <rect x="0" y="0" width="190" height="220" fill="#805ad5" fill-opacity="0.12" stroke="#805ad5" stroke-width="1"/>
-            <text x="95" y="20" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="#6b46c1">INSTITUTIONAL</text>
-            <text x="95" y="35" font-family="Arial" font-size="9" text-anchor="middle" fill="#718096">2016+</text>
-            
-            <!-- Institutional buyer box -->
-            <g transform="translate(20, 55)">
-                <rect x="0" y="0" width="150" height="65" fill="#e9d8fd" stroke="#805ad5" stroke-width="1" rx="3"/>
-                <text x="75" y="16" font-family="Arial" font-size="9" font-weight="bold" text-anchor="middle" fill="#6b46c1">Institutional Buyers</text>
-                <line x1="10" y1="24" x2="140" y2="24" stroke="#d6bcfa" stroke-width="1"/>
-                <text x="75" y="38" font-family="Arial" font-size="8" text-anchor="middle" fill="#4a5568">$395M for 1,214 units</text>
-                <text x="75" y="50" font-family="Arial" font-size="8" text-anchor="middle" fill="#4a5568">Lower risk, higher basis</text>
-                <text x="75" y="62" font-family="Arial" font-size="8" text-anchor="middle" fill="#6b46c1">Lower returns</text>
-            </g>
-        </g>
-        
-        <!-- Value Creation Arc -->
-        <g transform="translate(50, 210)">
-            <path d="M 218 0 Q 400 -70 560 0" stroke="#2d3748" stroke-width="2" fill="none" stroke-dasharray="6,3"/>
-            <text x="400" y="-45" font-family="Arial" font-size="10" font-weight="bold" text-anchor="middle" fill="#2d3748">VALUE CREATION ARC</text>
-            <text x="400" y="-32" font-family="Arial" font-size="8" text-anchor="middle" fill="#718096">BLT captured majority of value appreciation</text>
-        </g>
-        
-        <!-- Risk/Return gradient indicator -->
-        <g transform="translate(50, 350)">
-            <defs>
-                <linearGradient id="riskGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" style="stop-color:#c53030"/>
-                    <stop offset="30%" style="stop-color:#d69e2e"/>
-                    <stop offset="50%" style="stop-color:#38a169"/>
-                    <stop offset="100%" style="stop-color:#805ad5"/>
-                </linearGradient>
-            </defs>
-            <rect x="0" y="0" width="750" height="8" fill="url(#riskGradient)" rx="4"/>
-            <text x="0" y="-5" font-family="Arial" font-size="9" fill="#c53030">HIGH RISK / HIGH RETURN</text>
-            <text x="750" y="-5" font-family="Arial" font-size="9" text-anchor="end" fill="#805ad5">LOW RISK / LOW RETURN</text>
-        </g>
-        
-        <!-- Title and context -->
-        <g transform="translate(50, 30)">
-            <text font-family="Arial" font-size="10" fill="#718096">ENTRY TIMING → RETURN PROFILE</text>
-            <text x="0" y="18" font-family="Arial" font-size="9" fill="#a0aec0">Visionary failed → Opportunist captured value → Institutions paid premium for de-risked assets</text>
-        </g>
-    </svg>
+<div style="margin: 40px 0;">
+    <div style="text-align: center; margin-bottom: 30px;">
+        <div style="font-weight: bold; color: var(--primary); font-size: 1.1em;">Harbor Point Value Creation Timeline</div>
+        <div style="font-size: 0.9em; color: var(--muted); margin-top: 5px;">Entry timing determined returns</div>
+    </div>
+
+    <!-- Timeline as stacked rows using grid -->
+    <div style="border: 1px solid #e2e8f0; border-radius: 4px; overflow: hidden;">
+
+        <!-- Row 1: Planning -->
+        <div style="display: grid; grid-template-columns: 180px 1fr 180px; align-items: center; padding: 20px 25px; background: #f7fafc; border-bottom: 1px solid #e2e8f0;">
+            <div>
+                <div style="font-weight: bold; color: var(--primary);">PLANNING</div>
+                <div style="font-size: 0.85em; color: var(--muted);">2002–2007</div>
+            </div>
+            <div style="padding: 0 25px;">
+                <strong>Antares</strong> — Original developer. Assembled vision + entitlements.
+            </div>
+            <div style="text-align: right; color: #718096;">
+                Failed in GFC
+            </div>
+        </div>
+
+        <!-- Arrow -->
+        <div style="text-align: center; padding: 8px; background: #edf2f7; font-size: 1.2em; color: #718096;">↓</div>
+
+        <!-- Row 2: Distress -->
+        <div style="display: grid; grid-template-columns: 180px 1fr 180px; align-items: center; padding: 20px 25px; background: #f7fafc; border-bottom: 1px solid #e2e8f0;">
+            <div>
+                <div style="font-weight: bold; color: var(--primary);">DISTRESS</div>
+                <div style="font-size: 0.85em; color: var(--muted);">2008</div>
+            </div>
+            <div style="padding: 0 25px;">
+                <strong>BLT Enters</strong> — Opportunistic acquisition at distressed pricing.
+            </div>
+            <div style="text-align: right; color: #718096; font-weight: bold;">
+                Key entry point
+            </div>
+        </div>
+
+        <!-- Arrow -->
+        <div style="text-align: center; padding: 8px; background: #edf2f7; font-size: 1.2em; color: #718096;">↓</div>
+
+        <!-- Row 3: Infrastructure -->
+        <div style="display: grid; grid-template-columns: 180px 1fr 180px; align-items: center; padding: 20px 25px; background: #f7fafc; border-bottom: 1px solid #e2e8f0;">
+            <div>
+                <div style="font-weight: bold; color: var(--primary);">INFRASTRUCTURE</div>
+                <div style="font-size: 0.85em; color: var(--muted);">2008–2010</div>
+            </div>
+            <div style="padding: 0 25px;">
+                <strong>BLT Captures</strong> — Roads, utilities. Land value increases.
+            </div>
+            <div style="text-align: right; color: #718096;">
+                Value creation begins
+            </div>
+        </div>
+
+        <!-- Arrow -->
+        <div style="text-align: center; padding: 8px; background: #edf2f7; font-size: 1.2em; color: #718096;">↓</div>
+
+        <!-- Row 4: Vertical -->
+        <div style="display: grid; grid-template-columns: 180px 1fr 180px; align-items: center; padding: 20px 25px; background: #f7fafc; border-bottom: 1px solid #e2e8f0;">
+            <div>
+                <div style="font-weight: bold; color: var(--primary);">VERTICAL</div>
+                <div style="font-size: 0.85em; color: var(--muted);">2010–2016</div>
+            </div>
+            <div style="padding: 0 25px;">
+                <strong>BLT (GP) + LPs</strong> — Built 4,000+ units. GP: fees + promote. LP: dev returns.
+            </div>
+            <div style="text-align: right; color: #718096;">
+                Peak value creation
+            </div>
+        </div>
+
+        <!-- Arrow -->
+        <div style="text-align: center; padding: 8px; background: #edf2f7; font-size: 1.2em; color: #718096;">↓</div>
+
+        <!-- Row 5: Institutional -->
+        <div style="display: grid; grid-template-columns: 180px 1fr 180px; align-items: center; padding: 20px 25px; background: #f7fafc;">
+            <div>
+                <div style="font-weight: bold; color: var(--primary);">INSTITUTIONAL</div>
+                <div style="font-size: 0.85em; color: var(--muted);">2016+</div>
+            </div>
+            <div style="padding: 0 25px;">
+                <strong>Buyers Enter</strong> — $395M for 1,214 units. De-risked assets at premium.
+            </div>
+            <div style="text-align: right; color: #718096;">
+                Lower risk, lower returns
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Value flow annotation -->
+    <div style="margin-top: 25px; padding: 20px; background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 4px;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 0.95em; color: #718096;">
+            <span>Visionary failed</span>
+            <span>→</span>
+            <span style="font-weight: bold;">Opportunist captured value</span>
+            <span>→</span>
+            <span>Institutions paid premium</span>
+        </div>
+    </div>
 </div>
 
 <div class="key-takeaway">
     <h4>The Pattern for Allocators</h4>
     <p>The original visionary (Antares) failed. The opportunistic buyer who entered during distress (BLT) captured the next 15 years of value creation. Institutional buyers who arrived after stabilization paid premium prices for de-risked assets. The question for any allocator is: which entry point matches your risk tolerance, return requirements, and timeline?</p>
 </div>
+
+
 
 
 <h2>American Tobacco Campus (Durham, NC): The Catalyst Model</h2>
@@ -959,20 +1004,35 @@
 
 <h3>Outcomes and Lessons</h3>
 
-<table>
-    <thead>
-        <tr><th>Metric</th><th>Value</th><th>Source</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>Total investment (2004-2024)</td><td>$2+ billion</td><td>3CDC</td></tr>
-        <tr><td>Buildings restored</td><td>210</td><td>3CDC</td></tr>
-        <tr><td>New buildings constructed</td><td>49</td><td>3CDC</td></tr>
-        <tr><td>Residential units created</td><td>2,303</td><td>3CDC</td></tr>
-        <tr><td>Commercial space</td><td>2.18 million SF</td><td>3CDC</td></tr>
-        <tr><td>Crime reduction</td><td>51%+ decline since 2004</td><td>3CDC</td></tr>
-        <tr><td>Affordable units (3CDC projects)</td><td>460 (70% of 3CDC-developed units)</td><td>3CDC</td></tr>
-    </tbody>
-</table>
+<div style="background: #f7fafc; border: 1px solid #e2e8f0; padding: 20px; margin: 20px 0;">
+    <p style="font-size: 0.85em; color: var(--muted); margin-top: 0;">All figures from 3CDC (Cincinnati Center City Development Corporation), 2004-2024.</p>
+    
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; text-align: center; margin-bottom: 15px;">
+        <div style="background: white; padding: 12px; border-radius: 4px; border: 1px solid #e2e8f0;">
+            <div style="font-size: 1.5em; font-weight: bold; color: var(--primary);">$2B+</div>
+            <div style="font-size: 0.8em; color: var(--muted);">Total Investment</div>
+        </div>
+        <div style="background: white; padding: 12px; border-radius: 4px; border: 1px solid #e2e8f0;">
+            <div style="font-size: 1.5em; font-weight: bold; color: var(--primary);">210</div>
+            <div style="font-size: 0.8em; color: var(--muted);">Buildings Restored</div>
+        </div>
+        <div style="background: white; padding: 12px; border-radius: 4px; border: 1px solid #e2e8f0;">
+            <div style="font-size: 1.5em; font-weight: bold; color: var(--primary);">2,303</div>
+            <div style="font-size: 0.8em; color: var(--muted);">Residential Units</div>
+        </div>
+        <div style="background: white; padding: 12px; border-radius: 4px; border: 1px solid #e2e8f0;">
+            <div style="font-size: 1.5em; font-weight: bold; color: var(--primary);">-51%</div>
+            <div style="font-size: 0.8em; color: var(--muted);">Crime Since 2004</div>
+        </div>
+    </div>
+    
+    <div style="display: flex; justify-content: space-between; font-size: 0.9em; padding-top: 10px; border-top: 1px dashed #e2e8f0;">
+        <span><strong>49</strong> new buildings constructed</span>
+        <span><strong>2.18M SF</strong> commercial space</span>
+        <span><strong>460</strong> affordable units (70% of 3CDC projects)</span>
+    </div>
+</div>
+
 
 <div class="callout warning">
     <div class="callout-title">What OTR's Success Required</div>
@@ -986,170 +1046,151 @@
 
 <h2>Comparative Framework: Where The Bend Fits</h2>
 
-<table>
-    <thead>
-        <tr><th>Dimension</th><th>Harbor Point</th><th>Durham ATC</th><th>Cincinnati OTR</th><th>The Bend</th></tr>
-    </thead>
-    <tbody>
-        <tr><td><strong>Site type</strong></td><td>Waterfront brownfield</td><td>Industrial complex</td><td>Urban district</td><td>Waterfront brownfield</td></tr>
-        <tr><td><strong>Scale</strong></td><td>80 acres</td><td>15 acres</td><td>100+ acres</td><td>120 acres</td></tr>
-        <tr><td><strong>Pre-development condition</strong></td><td>Contaminated, vacant</td><td>Vacant 15 years</td><td>Civil unrest, 58% poverty</td><td>Brownfield, industrial</td></tr>
-        <tr><td><strong>Primary financing</strong></td><td>TIF ($145M)</td><td>Historic/NMTC credits</td><td>Corporate loan funds ($199M)</td><td>TIF ($115M)</td></tr>
-        <tr><td><strong>Planning to vertical</strong></td><td>6 years</td><td>3 years</td><td>4 years</td><td>6 years (projected)</td></tr>
-        <tr><td><strong>Developer distress?</strong></td><td>Yes (Antares failed 2008)</td><td>No</td><td>N/A (nonprofit model)</td><td>TBD</td></tr>
-        <tr><td><strong>Total investment</strong></td><td>$3.5B+</td><td>$200M+ direct</td><td>$2B+</td><td>$4B+ (projected)</td></tr>
-    </tbody>
-</table>
+<p>A structural comparison reveals where The Bend sits among peer-city redevelopments:</p>
+
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 25px 0;">
+    <div style="background: #f7fafc; padding: 15px; border-radius: 4px; border-left: 4px solid #e53e3e;">
+        <div style="font-weight: bold; font-size: 0.95em; color: var(--primary);">Harbor Point</div>
+        <div style="font-size: 0.8em; color: #718096; margin-bottom: 10px;">80 acres • Waterfront brownfield</div>
+        <div style="font-size: 0.85em; line-height: 1.6;">
+            <span style="color: var(--muted);">Finance:</span> TIF ($145M)<br>
+            <span style="color: var(--muted);">Timeline:</span> 6 yrs to vertical<br>
+            <span style="color: var(--muted);">Outcome:</span> $3.5B+ invested
+        </div>
+    </div>
+    
+    <div style="background: #f7fafc; padding: 15px; border-radius: 4px; border-left: 4px solid #38a169;">
+        <div style="font-weight: bold; font-size: 0.95em; color: var(--primary);">Durham ATC</div>
+        <div style="font-size: 0.8em; color: #718096; margin-bottom: 10px;">15 acres • Industrial complex</div>
+        <div style="font-size: 0.85em; line-height: 1.6;">
+            <span style="color: var(--muted);">Finance:</span> Historic/NMTC<br>
+            <span style="color: var(--muted);">Timeline:</span> 3 yrs to vertical<br>
+            <span style="color: var(--muted);">Outcome:</span> $200M+ direct
+        </div>
+    </div>
+    
+    <div style="background: #f7fafc; padding: 15px; border-radius: 4px; border-left: 4px solid #805ad5;">
+        <div style="font-weight: bold; font-size: 0.95em; color: var(--primary);">Cincinnati OTR</div>
+        <div style="font-size: 0.8em; color: #718096; margin-bottom: 10px;">100+ acres • Urban district</div>
+        <div style="font-size: 0.85em; line-height: 1.6;">
+            <span style="color: var(--muted);">Finance:</span> Corporate ($199M)<br>
+            <span style="color: var(--muted);">Timeline:</span> 4 yrs to vertical<br>
+            <span style="color: var(--muted);">Outcome:</span> $2B+ invested
+        </div>
+    </div>
+    
+    <div style="background: #ebf8ff; padding: 15px; border-radius: 4px; border: 2px solid #3182ce;">
+        <div style="font-weight: bold; font-size: 0.95em; color: var(--primary);">The Bend</div>
+        <div style="font-size: 0.8em; color: #718096; margin-bottom: 10px;">120 acres • Waterfront brownfield</div>
+        <div style="font-size: 0.85em; line-height: 1.6;">
+            <span style="color: var(--muted);">Finance:</span> TIF ($115M)<br>
+            <span style="color: var(--muted);">Timeline:</span> 6 yrs (projected)<br>
+            <span style="color: var(--muted);">Outcome:</span> $4B+ (projected)
+        </div>
+    </div>
+</div>
 
 <div class="key-takeaway">
     <h4>The Comparative Verdict</h4>
-    <p>The Bend most closely resembles Harbor Point in structure (waterfront, TIF, scale) but operates in a market more comparable to Durham (secondary city, industrial heritage, regional rather than global demand drivers). It lacks Cincinnati's unique corporate capital base. This positions The Bend as a legitimate peer-city redevelopment opportunity - neither a guaranteed winner nor a structural anomaly. The relevant question is not "can this work?" but "under what conditions, and at what cost basis?"</p>
+    <p>The Bend most closely resembles Harbor Point in structure (waterfront, TIF, scale) but operates in a market more comparable to Durham (secondary city, industrial heritage, regional rather than global demand drivers). It lacks Cincinnati's unique corporate capital base. This positions The Bend as a legitimate peer-city redevelopment opportunity—neither a guaranteed winner nor a structural anomaly. The relevant question is not "can this work?" but "under what conditions, and at what cost basis?"</p>
 </div>
+
 
 <div class="section-break"></div>
 
 <h1>Part 5: Check Size to Access</h1>
 
-<p>Different check sizes unlock different access points. This section maps realistic investment pathways across the capital spectrum—from small co-investments to programmatic JV relationships. Not all check sizes have obvious access to The Bend itself; many will find better entry points in adjacent opportunities.</p>
+<p>Different check sizes unlock different access points. Not all check sizes have obvious access to The Bend itself; many will find better entry points in adjacent opportunities.</p>
 
-<div class="diagram">
-    <div class="diagram-title">Capital Access Gates</div>
-    <div class="diagram-subtitle">Check size determines which doors open—and which remain closed</div>
-    <svg viewBox="0 0 850 500" xmlns="http://www.w3.org/2000/svg">
-        <!-- Background gradient zones -->
-        <defs>
-            <linearGradient id="accessGradient" x1="0%" y1="100%" x2="0%" y2="0%">
-                <stop offset="0%" style="stop-color:#f7fafc;stop-opacity:1"/>
-                <stop offset="100%" style="stop-color:#ebf8ff;stop-opacity:1"/>
-            </linearGradient>
-        </defs>
-        <rect x="50" y="40" width="750" height="440" fill="url(#accessGradient)" rx="8"/>
-        
-        <!-- Vertical access zones with gates -->
-        
-        <!-- Zone 1: $100K-$1M (Bottom - widest) -->
-        <g transform="translate(50, 380)">
-            <rect x="0" y="0" width="750" height="90" fill="#e2e8f0" stroke="#a0aec0" stroke-width="1" rx="4"/>
-            <g transform="translate(20, 20)">
-                <text font-family="Arial" font-size="16" font-weight="bold" fill="#2d3748">$100K – $1M</text>
-                <text x="0" y="22" font-family="Arial" font-size="11" fill="#718096">LP in syndication • Small direct acquisition</text>
-                <text x="0" y="40" font-family="Arial" font-size="10" fill="#4a5568">→ Adjacent multifamily (4-20 units), small retail</text>
-                <text x="0" y="55" font-family="Arial" font-size="10" fill="#e53e3e">✗ No on-site access</text>
-            </g>
-            <g transform="translate(380, 15)">
-                <rect x="0" y="0" width="180" height="60" fill="#fff5f5" stroke="#fc8181" stroke-width="1" rx="3"/>
-                <text x="90" y="20" font-family="Arial" font-size="9" font-weight="bold" text-anchor="middle" fill="#c53030">GATE: Local Sponsor</text>
-                <text x="90" y="35" font-family="Arial" font-size="8" text-anchor="middle" fill="#718096">Without relationship,</text>
-                <text x="90" y="47" font-family="Arial" font-size="8" text-anchor="middle" fill="#718096">you are buying blind</text>
-            </g>
-            <g transform="translate(590, 25)">
-                <text font-family="Arial" font-size="9" fill="#718096">5-7 yr hold</text>
-                <text x="0" y="14" font-family="Arial" font-size="9" fill="#718096">Illiquid</text>
-                <rect x="0" y="22" width="60" height="6" fill="#e2e8f0" stroke="#a0aec0" stroke-width="0.5" rx="2"/>
-                <rect x="0" y="22" width="15" height="6" fill="#e53e3e" rx="2"/>
-            </g>
-        </g>
-        
-        <!-- Zone 2: $1M-$5M -->
-        <g transform="translate(75, 295)">
-            <rect x="0" y="0" width="700" height="75" fill="#e6fffa" stroke="#81e6d9" stroke-width="1" rx="4"/>
-            <g transform="translate(20, 18)">
-                <text font-family="Arial" font-size="15" font-weight="bold" fill="#234e52">$1M – $5M</text>
-                <text x="0" y="20" font-family="Arial" font-size="10" fill="#718096">LP in larger syndication • Preferred equity • Direct acquisition</text>
-                <text x="0" y="36" font-family="Arial" font-size="10" fill="#4a5568">→ Value-add multifamily in Highland Park, Westside, MLK corridor</text>
-                <text x="0" y="50" font-family="Arial" font-size="10" fill="#d69e2e">◐ Adjacent land banking possible</text>
-            </g>
-            <g transform="translate(540, 12)">
-                <text font-family="Arial" font-size="9" fill="#718096">5-10 yr horizon</text>
-                <text x="0" y="14" font-family="Arial" font-size="9" fill="#718096">Illiquid</text>
-                <rect x="0" y="22" width="60" height="6" fill="#e2e8f0" stroke="#a0aec0" stroke-width="0.5" rx="2"/>
-                <rect x="0" y="22" width="20" height="6" fill="#d69e2e" rx="2"/>
-            </g>
-        </g>
-        
-        <!-- Zone 3: $5M-$10M -->
-        <g transform="translate(100, 215)">
-            <rect x="0" y="0" width="650" height="70" fill="#fefcbf" stroke="#ecc94b" stroke-width="1" rx="4"/>
-            <g transform="translate(20, 16)">
-                <text font-family="Arial" font-size="14" font-weight="bold" fill="#744210">$5M – $10M</text>
-                <text x="0" y="18" font-family="Arial" font-size="10" fill="#718096">Co-GP minority stake • Preferred equity • Direct acquisition</text>
-                <text x="0" y="34" font-family="Arial" font-size="10" fill="#4a5568">→ Larger value-add; small commercial; JV with local sponsor</text>
-                <text x="0" y="48" font-family="Arial" font-size="10" fill="#38a169">◑ Potential on-site if timing aligns</text>
-            </g>
-            <g transform="translate(490, 10)">
-                <text font-family="Arial" font-size="9" fill="#718096">7-10 yr horizon</text>
-                <rect x="0" y="16" width="60" height="6" fill="#e2e8f0" stroke="#a0aec0" stroke-width="0.5" rx="2"/>
-                <rect x="0" y="16" width="30" height="6" fill="#ecc94b" rx="2"/>
-            </g>
-        </g>
-        
-        <!-- Zone 4: $10M-$20M -->
-        <g transform="translate(125, 140)">
-            <rect x="0" y="0" width="600" height="65" fill="#c6f6d5" stroke="#68d391" stroke-width="1" rx="4"/>
-            <g transform="translate(20, 14)">
-                <text font-family="Arial" font-size="13" font-weight="bold" fill="#22543d">$10M – $20M</text>
-                <text x="0" y="17" font-family="Arial" font-size="10" fill="#718096">Co-GP stake • Programmatic seed • Mezzanine</text>
-                <text x="0" y="32" font-family="Arial" font-size="10" fill="#4a5568">→ On-site participation possible; adjacent development sites</text>
-                <text x="0" y="46" font-family="Arial" font-size="10" fill="#38a169">● Direct developer conversation viable</text>
-            </g>
-            <g transform="translate(440, 8)">
-                <text font-family="Arial" font-size="9" fill="#718096">7-12 yr horizon</text>
-                <rect x="0" y="14" width="60" height="6" fill="#e2e8f0" stroke="#a0aec0" stroke-width="0.5" rx="2"/>
-                <rect x="0" y="14" width="40" height="6" fill="#68d391" rx="2"/>
-            </g>
-        </g>
-        
-        <!-- Zone 5: $20M-$50M -->
-        <g transform="translate(150, 75)">
-            <rect x="0" y="0" width="550" height="55" fill="#bee3f8" stroke="#63b3ed" stroke-width="1" rx="4"/>
-            <g transform="translate(20, 12)">
-                <text font-family="Arial" font-size="12" font-weight="bold" fill="#2c5282">$20M – $50M</text>
-                <text x="0" y="16" font-family="Arial" font-size="10" fill="#718096">Programmatic JV • Significant LP allocation • Co-investment rights</text>
-                <text x="0" y="32" font-family="Arial" font-size="10" fill="#2b6cb0">● Direct relationship with Urban Story Ventures / Hill Partners</text>
-            </g>
-            <g transform="translate(390, 6)">
-                <text font-family="Arial" font-size="9" fill="#718096">10+ yr</text>
-                <rect x="0" y="12" width="60" height="6" fill="#e2e8f0" stroke="#a0aec0" stroke-width="0.5" rx="2"/>
-                <rect x="0" y="12" width="50" height="6" fill="#63b3ed" rx="2"/>
-            </g>
-        </g>
-        
-        <!-- Zone 6: $50M-$250M (Top - narrowest, most exclusive) -->
-        <g transform="translate(175, 40)">
-            <rect x="0" y="0" width="500" height="50" fill="#e9d8fd" stroke="#9f7aea" stroke-width="2" rx="4"/>
-            <g transform="translate(20, 12)">
-                <text font-family="Arial" font-size="12" font-weight="bold" fill="#553c9a">$50M – $250M</text>
-                <text x="0" y="16" font-family="Arial" font-size="10" fill="#718096">Programmatic JV lead • Platform investment • Separate account</text>
-                <text x="0" y="30" font-family="Arial" font-size="10" fill="#6b46c1">★ Anchor LP for The Bend phases; citywide strategy</text>
-            </g>
-            <g transform="translate(340, 5)">
-                <text font-family="Arial" font-size="9" fill="#718096">10-15 yr</text>
-                <rect x="0" y="12" width="60" height="6" fill="#e2e8f0" stroke="#a0aec0" stroke-width="0.5" rx="2"/>
-                <rect x="0" y="12" width="55" height="6" fill="#9f7aea" rx="2"/>
-            </g>
-        </g>
-        
-        <!-- Vertical labels -->
-        <g transform="translate(820, 250)">
-            <text font-family="Arial" font-size="10" font-weight="bold" fill="#718096" transform="rotate(-90)" text-anchor="middle">ACCESS LEVEL →</text>
-        </g>
-        
-        <!-- The Bend direct access line -->
-        <g transform="translate(50, 135)">
-            <line x1="0" y1="0" x2="750" y2="0" stroke="#38a169" stroke-width="2" stroke-dasharray="8,4"/>
-            <rect x="300" y="-12" width="200" height="24" fill="white" stroke="#38a169" stroke-width="1" rx="3"/>
-            <text x="400" y="4" font-family="Arial" font-size="10" font-weight="bold" text-anchor="middle" fill="#38a169">THE BEND DIRECT ACCESS LINE</text>
-        </g>
-        
-        <!-- Key insight callout -->
-        <g transform="translate(600, 415)">
-            <rect x="0" y="0" width="180" height="45" fill="#fffaf0" stroke="#ed8936" stroke-width="1" rx="3"/>
-            <text x="90" y="16" font-family="Arial" font-size="9" font-weight="bold" text-anchor="middle" fill="#c05621">KEY INSIGHT</text>
-            <text x="90" y="30" font-family="Arial" font-size="8" text-anchor="middle" fill="#4a5568">Below $10M: Build adjacent</text>
-            <text x="90" y="40" font-family="Arial" font-size="8" text-anchor="middle" fill="#4a5568">track record first</text>
-        </g>
-    </svg>
+<div style="margin: 30px 0;">
+    <div style="text-align: center; margin-bottom: 20px;">
+        <div style="font-weight: bold; color: var(--primary);">Capital Access by Check Size</div>
+    </div>
+
+    <!-- All tiers with subtle gradient -->
+    <div style="border: 1px solid #e2e8f0; border-radius: 4px; overflow: hidden;">
+
+        <!-- $50M-$250M -->
+        <div style="background: rgba(26, 54, 93, 0.95); color: white; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <span style="font-size: 1.1em; font-weight: bold;">$50M – $250M</span>
+                    <span style="margin-left: 20px; font-size: 0.9em; opacity: 0.85;">Programmatic JV lead • Platform investment • Anchor LP for phases</span>
+                </div>
+                <span style="font-size: 0.85em; opacity: 0.7;">10-15 yr</span>
+            </div>
+        </div>
+
+        <!-- $20M-$50M -->
+        <div style="background: rgba(26, 54, 93, 0.75); color: white; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <span style="font-size: 1.1em; font-weight: bold;">$20M – $50M</span>
+                    <span style="margin-left: 20px; font-size: 0.9em; opacity: 0.85;">Programmatic JV • Direct relationship with developers</span>
+                </div>
+                <span style="font-size: 0.85em; opacity: 0.7;">10+ yr</span>
+            </div>
+        </div>
+
+        <!-- $10M-$20M -->
+        <div style="background: rgba(26, 54, 93, 0.55); color: white; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.15);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <span style="font-size: 1.1em; font-weight: bold;">$10M – $20M</span>
+                    <span style="margin-left: 20px; font-size: 0.9em; opacity: 0.9;">Co-GP stake • On-site participation possible • Direct developer conversation</span>
+                </div>
+                <span style="font-size: 0.85em; opacity: 0.7;">7-12 yr</span>
+            </div>
+        </div>
+
+        <!-- Direct Access Line divider -->
+        <div style="background: #edf2f7; padding: 10px 25px; font-size: 0.85em; color: #4a5568; text-align: center; border-bottom: 1px solid #e2e8f0;">
+            <strong>Direct Access Line: $10M+</strong> — Below this threshold, build track record through adjacent plays
+        </div>
+
+        <!-- $5M-$10M -->
+        <div style="background: rgba(26, 54, 93, 0.35); padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <span style="font-size: 1.05em; font-weight: bold; color: #1a365d;">$5M – $10M</span>
+                    <span style="margin-left: 20px; font-size: 0.9em; color: #2d3748;">Co-GP minority • Pref equity • JV with local sponsor</span>
+                    <span style="margin-left: 15px; font-size: 0.85em; color: #4a5568;">◐ Potential on-site if timing aligns</span>
+                </div>
+                <span style="font-size: 0.85em; color: #4a5568;">7-10 yr</span>
+            </div>
+        </div>
+
+        <!-- $1M-$5M -->
+        <div style="background: rgba(26, 54, 93, 0.20); padding: 18px 25px; border-bottom: 1px solid #e2e8f0;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <span style="font-size: 1.05em; font-weight: bold; color: #1a365d;">$1M – $5M</span>
+                    <span style="margin-left: 20px; font-size: 0.9em; color: #2d3748;">LP in syndication • Pref equity • Value-add multifamily</span>
+                </div>
+                <span style="font-size: 0.85em; color: #4a5568;">5-10 yr</span>
+            </div>
+        </div>
+
+        <!-- $100K-$1M -->
+        <div style="background: rgba(26, 54, 93, 0.10); padding: 18px 25px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <span style="font-size: 1.05em; font-weight: bold; color: #1a365d;">$100K – $1M</span>
+                    <span style="margin-left: 20px; font-size: 0.9em; color: #2d3748;">Small LP • Adjacent multifamily (4-20 units)</span>
+                    <span style="margin-left: 15px; font-size: 0.85em; color: #718096;">No direct on-site access</span>
+                </div>
+                <span style="font-size: 0.85em; color: #a0aec0;">5-7 yr</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gate note -->
+    <div style="margin-top: 20px; padding: 15px 25px; background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 0.9em;">
+        <strong style="color: var(--primary);">Gate:</strong> <span style="color: #4a5568;">At all tiers below $10M, a relationship with a credible local sponsor is the primary access requirement. Without one, you are buying blind.</span>
+    </div>
 </div>
+
+
 
 
 <h2>Access Realities by Tier</h2>
@@ -1202,28 +1243,105 @@
 
 <h2>What Could Go Wrong</h2>
 
-<table>
-    <thead>
-        <tr><th>Risk</th><th>Description</th><th>Severity</th><th>Likelihood</th></tr>
-    </thead>
-    <tbody>
-        <tr><td><strong>Developer distress</strong></td><td>Urban Story Ventures faces liquidity issues. Project stalls or changes hands under duress. This happened to Antares at Harbor Point in 2008.</td><td>High</td><td>Low-Medium</td></tr>
-        <tr><td><strong>Lease-up failure</strong></td><td>First residential does not hit 70%+ occupancy within 18 months. Rents do not hit pro forma. Subsequent phases delayed or cancelled.</td><td>Critical</td><td>Medium</td></tr>
-        <tr><td><strong>Anchor withdrawal</strong></td><td>NOVONIX ($160M, 300 jobs) fails or relocates. Removes proven demand anchor and signals broader economic weakness.</td><td>High</td><td>Low</td></tr>
-        <tr><td><strong>Market reversal</strong></td><td>Chattanooga's in-migration slows or reverses. Growth story ends. Demand does not materialize at projected levels.</td><td>Critical</td><td>Low</td></tr>
-        <tr><td><strong>Interest rate persistence</strong></td><td>Higher-for-longer rates compress values, increase construction costs, delay refinancing, and squeeze developer margins.</td><td>Medium</td><td>Medium-High</td></tr>
-        <tr><td><strong>Multifamily oversupply</strong></td><td>Current 11% vacancy persists or worsens. Rent growth remains negative. New supply at The Bend competes with existing inventory.</td><td>Medium</td><td>Medium</td></tr>
-        <tr><td><strong>Adjacent plan failure</strong></td><td>Westside Evolves stalls or loses HUD funding. Surrounding neighborhood does not improve. The Bend becomes an island.</td><td>High</td><td>Low</td></tr>
-    </tbody>
-</table>
+<p>Every investment thesis has failure modes. Understanding them before deployment—not after—separates diligent allocators from hopeful ones.</p>
+
+<div style="margin: 30px 0;">
+    <!-- Critical Risks -->
+    <div style="margin-bottom: 30px; border: 1px solid #e2e8f0; border-radius: 4px; overflow: hidden;">
+        <div style="background: var(--primary); color: white; padding: 12px 20px; font-weight: bold; font-size: 0.85em; letter-spacing: 0.03em;">
+            CRITICAL — Thesis-Breaking if Realized
+        </div>
+
+        <div style="padding: 20px 25px; background: #f7fafc;">
+            <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e2e8f0;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <strong style="color: var(--primary);">Lease-up Failure</strong>
+                    <span style="color: #718096; font-size: 0.85em;">Likelihood: Medium</span>
+                </div>
+                <p style="margin: 0; font-size: 0.95em; color: #4a5568;">First residential does not hit 70%+ occupancy within 18 months. Rents fall short of pro forma. Subsequent phases delayed or cancelled. <em>This is the primary validation trigger.</em></p>
+            </div>
+
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <strong style="color: var(--primary);">Market Reversal</strong>
+                    <span style="color: #718096; font-size: 0.85em;">Likelihood: Low</span>
+                </div>
+                <p style="margin: 0; font-size: 0.95em; color: #4a5568;">Chattanooga's in-migration slows or reverses. Growth story ends. Demand does not materialize at projected levels. <em>Would invalidate the core thesis.</em></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- High Severity Risks -->
+    <div style="margin-bottom: 30px; border: 1px solid #e2e8f0; border-radius: 4px; overflow: hidden;">
+        <div style="background: var(--secondary); color: white; padding: 12px 20px; font-weight: bold; font-size: 0.85em; letter-spacing: 0.03em;">
+            HIGH SEVERITY — Significant Impact on Returns
+        </div>
+
+        <div style="padding: 20px 25px; background: #fafafa;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <strong style="color: var(--primary);">Developer Distress</strong>
+                        <span style="color: #718096; font-size: 0.85em;">Low-Med</span>
+                    </div>
+                    <p style="margin: 0; font-size: 0.9em; color: #4a5568;">Urban Story Ventures faces liquidity issues. Project stalls or changes hands under duress. <em>Precedent: Antares at Harbor Point (2008).</em></p>
+                </div>
+
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <strong style="color: var(--primary);">Anchor Withdrawal</strong>
+                        <span style="color: #718096; font-size: 0.85em;">Low</span>
+                    </div>
+                    <p style="margin: 0; font-size: 0.9em; color: #4a5568;">NOVONIX ($160M, 300 jobs) fails or relocates. Removes proven demand anchor and signals broader economic weakness.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <strong style="color: var(--primary);">Adjacent Plan Failure</strong>
+                    <span style="color: #718096; font-size: 0.85em;">Low</span>
+                </div>
+                <p style="margin: 0; font-size: 0.9em; color: #4a5568;">Westside Evolves stalls or loses $50M HUD funding. Surrounding neighborhood does not improve. The Bend becomes an island.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Medium Severity Risks -->
+    <div style="border: 1px solid #e2e8f0; border-radius: 4px; overflow: hidden;">
+        <div style="background: #718096; color: white; padding: 12px 20px; font-weight: bold; font-size: 0.85em; letter-spacing: 0.03em;">
+            MEDIUM SEVERITY — Compresses Returns, Extends Timelines
+        </div>
+
+        <div style="padding: 20px 25px; background: white;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <strong style="color: #2d3748;">Interest Rate Persistence</strong>
+                        <span style="color: #718096; font-size: 0.85em;">Med-High</span>
+                    </div>
+                    <p style="margin: 0; font-size: 0.9em; color: #718096;">Higher-for-longer rates compress values, increase construction costs, delay refinancing, squeeze developer margins.</p>
+                </div>
+
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <strong style="color: #2d3748;">Multifamily Oversupply</strong>
+                        <span style="color: #718096; font-size: 0.85em;">Medium</span>
+                    </div>
+                    <p style="margin: 0; font-size: 0.9em; color: #718096;">Current 11% vacancy persists or worsens. Rent growth remains negative (-2.1% YoY). New supply competes with existing.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 <h2>Why NOT Chattanooga?</h2>
 
 <p>Before committing capital, honestly confront the structural weaknesses:</p>
 
-<div class="callout danger">
-    <div class="callout-title">Bear Case: Structural Limitations</div>
-    <ul style="margin-bottom: 0;">
+<div style="border: 1px solid #e2e8f0; border-left: 4px solid var(--primary); padding: 20px 25px; margin: 25px 0; background: #f7fafc;">
+    <div style="font-weight: bold; color: var(--primary); font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 15px;">Bear Case: Structural Limitations</div>
+    <ul style="margin-bottom: 0; color: #4a5568;">
         <li><strong>Not a true logistics hub.</strong> Nashville and Atlanta dominate regional distribution. Chattanooga is secondary. No port, limited rail advantage.</li>
         <li><strong>No commuter rail equivalent.</strong> Harbor Point had Metro-North to Manhattan in 45 minutes. The Bend has highways to Atlanta (2 hours). No transit premium exists.</li>
         <li><strong>Smaller institutional buyer pool.</strong> When you exit, fewer buyers means less liquidity and potentially compressed pricing vs. larger markets.</li>
@@ -1236,9 +1354,9 @@
 
 <h2>Hard Invalidation Triggers</h2>
 
-<div class="callout danger">
-    <div class="callout-title">If Any of These Occur, Exit the Thesis</div>
-    <ul style="margin-bottom: 0;">
+<div style="border: 1px solid #e2e8f0; border-left: 4px solid var(--primary); padding: 20px 25px; margin: 25px 0; background: #f7fafc;">
+    <div style="font-weight: bold; color: var(--primary); font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 15px;">If Any of These Occur, Exit the Thesis</div>
+    <ul style="margin-bottom: 0; color: #4a5568;">
         <li>First residential fails 70% lease-up within 18 months of delivery (expected validation window: late 2028)</li>
         <li>Developer bankruptcy or distressed sale to non-committed buyer</li>
         <li>NOVONIX closure or significant downsizing (below 200 employees)</li>
@@ -1446,22 +1564,97 @@
 
 <h2>The Parallel to The Bend: Multi-Case Comparison</h2>
 
-<table>
-    <thead>
-        <tr><th>Risk Category</th><th>Harbor Point (1995)</th><th>Durham ATC (2001)</th><th>Cincinnati OTR (2002)</th><th>The Bend (2026)</th></tr>
-    </thead>
-    <tbody>
-        <tr><td><strong>Site condition</strong></td><td>Contaminated brownfield</td><td>15-year vacancy</td><td>Post-riot, 500 vacant buildings</td><td>Brownfield, remediation in progress</td></tr>
-        <tr><td><strong>Market validation</strong></td><td>No waterfront residential precedent</td><td>No adaptive reuse precedent</td><td>No demand drivers visible</td><td>Limited luxury waterfront precedent</td></tr>
-        <tr><td><strong>Public dependence</strong></td><td>Required TIF ($145M eventual)</td><td>Required NMTC + historic credits</td><td>Required corporate philanthropy</td><td>$115M TIF approved</td></tr>
-        <tr><td><strong>Financing innovation</strong></td><td>TIF bonds</td><td>53% NMTC on Phase 1</td><td>$199M corporate loan funds</td><td>TIF + traditional developer finance</td></tr>
-        <tr><td><strong>Institutional interest at start</strong></td><td>None</td><td>Conventional lenders refused</td><td>None - "avoid" recommendation</td><td>None currently</td></tr>
-        <tr><td><strong>Developer risk realized</strong></td><td>Yes (Antares failed 2008)</td><td>No (CBC executed)</td><td>N/A (nonprofit model)</td><td>TBD</td></tr>
-        <tr><td><strong>Timeline to validation</strong></td><td>~8 years (2002-2010)</td><td>~3 years (2001-2004)</td><td>~7 years (2003-2010)</td><td>~3-5 years (projected)</td></tr>
-        <tr><td><strong>What skeptics said</strong></td><td>"Duration mismatch; no precedent"</td><td>"No anchor; financing impossible"</td><td>"Social problem, not investment"</td><td>"Secondary market; oversupply"</td></tr>
-        <tr><td><strong>Were skeptics wrong?</strong></td><td>Partially - developer DID fail</td><td>Yes - creative finance worked</td><td>Partially - required non-market capital</td><td>TBD</td></tr>
-    </tbody>
-</table>
+<p>How does The Bend compare structurally to the three peer-city cases? The pattern that emerges is instructive.</p>
+
+<div style="margin: 35px 0;">
+    <!-- Common threads -->
+    <div style="background: #ebf8ff; border: 1px solid #90cdf4; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+        <div style="font-weight: bold; color: var(--primary); margin-bottom: 12px;">What All Four Share at Early Stage</div>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; font-size: 0.9em;">
+            <div style="display: flex; align-items: center;"><span style="color: #3182ce; margin-right: 8px;">●</span> No institutional capital interest at start</div>
+            <div style="display: flex; align-items: center;"><span style="color: #3182ce; margin-right: 8px;">●</span> Heavy public financing dependence</div>
+            <div style="display: flex; align-items: center;"><span style="color: #3182ce; margin-right: 8px;">●</span> No market precedent for proposed use</div>
+            <div style="display: flex; align-items: center;"><span style="color: #3182ce; margin-right: 8px;">●</span> Rational skeptics with valid concerns</div>
+        </div>
+    </div>
+
+    <!-- Linear comparison rows -->
+    <div style="border: 1px solid #e2e8f0; border-radius: 4px; overflow: hidden;">
+
+        <!-- Header row -->
+        <div style="display: grid; grid-template-columns: 140px 1fr 1fr 1fr 1fr; background: var(--primary); color: white; font-size: 0.85em; font-weight: bold;">
+            <div style="padding: 12px 15px;"></div>
+            <div style="padding: 12px 15px; border-left: 1px solid rgba(255,255,255,0.2);">Harbor Point</div>
+            <div style="padding: 12px 15px; border-left: 1px solid rgba(255,255,255,0.2);">Durham ATC</div>
+            <div style="padding: 12px 15px; border-left: 1px solid rgba(255,255,255,0.2);">Cincinnati OTR</div>
+            <div style="padding: 12px 15px; border-left: 1px solid rgba(255,255,255,0.2); background: #2c5282;">The Bend</div>
+        </div>
+
+        <!-- Location row -->
+        <div style="display: grid; grid-template-columns: 140px 1fr 1fr 1fr 1fr; font-size: 0.9em; border-bottom: 1px solid #e2e8f0;">
+            <div style="padding: 12px 15px; background: #f7fafc; font-weight: bold; color: var(--muted);">Location</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">Stamford, CT</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">North Carolina</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">Ohio</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0; background: #f0f7ff;">Chattanooga, TN</div>
+        </div>
+
+        <!-- Year row -->
+        <div style="display: grid; grid-template-columns: 140px 1fr 1fr 1fr 1fr; font-size: 0.9em; border-bottom: 1px solid #e2e8f0; background: #fafafa;">
+            <div style="padding: 12px 15px; background: #f7fafc; font-weight: bold; color: var(--muted);">Start Year</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">1995</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">2001</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">2002</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0; background: #f0f7ff;">2026</div>
+        </div>
+
+        <!-- Site Condition row -->
+        <div style="display: grid; grid-template-columns: 140px 1fr 1fr 1fr 1fr; font-size: 0.9em; border-bottom: 1px solid #e2e8f0;">
+            <div style="padding: 12px 15px; background: #f7fafc; font-weight: bold; color: var(--muted);">Site Condition</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">Contaminated brownfield</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">15-year vacancy</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">Post-riot, 58% poverty</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0; background: #f0f7ff;">Brownfield, in remediation</div>
+        </div>
+
+        <!-- Finance row -->
+        <div style="display: grid; grid-template-columns: 140px 1fr 1fr 1fr 1fr; font-size: 0.9em; border-bottom: 1px solid #e2e8f0; background: #fafafa;">
+            <div style="padding: 12px 15px; background: #f7fafc; font-weight: bold; color: var(--muted);">Key Financing</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">TIF ($145M)</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">53% NMTC</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">$199M corporate</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0; background: #f0f7ff;">TIF ($115M)</div>
+        </div>
+
+        <!-- Validation row -->
+        <div style="display: grid; grid-template-columns: 140px 1fr 1fr 1fr 1fr; font-size: 0.9em; border-bottom: 1px solid #e2e8f0;">
+            <div style="padding: 12px 15px; background: #f7fafc; font-weight: bold; color: var(--muted);">Time to Validate</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">~8 years</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">~3 years</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">~7 years</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0; background: #f0f7ff;">~3-5 years (proj)</div>
+        </div>
+
+        <!-- Outcome row -->
+        <div style="display: grid; grid-template-columns: 140px 1fr 1fr 1fr 1fr; font-size: 0.9em; border-bottom: 1px solid #e2e8f0; background: #fafafa;">
+            <div style="padding: 12px 15px; background: #f7fafc; font-weight: bold; color: var(--muted);">Outcome</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">Developer failed (Antares)</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">CBC executed successfully</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0;">Required non-market capital</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0; background: #f0f7ff;"><strong>TBD — You are here</strong></div>
+        </div>
+
+        <!-- Skeptic view row -->
+        <div style="display: grid; grid-template-columns: 140px 1fr 1fr 1fr 1fr; font-size: 0.85em;">
+            <div style="padding: 12px 15px; background: #f7fafc; font-weight: bold; color: var(--muted);">Skeptic View</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0; color: #718096; font-style: italic;">"Duration mismatch; no precedent"</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0; color: #718096; font-style: italic;">"No anchor; financing impossible"</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0; color: #718096; font-style: italic;">"Social problem, not investment"</div>
+            <div style="padding: 12px 15px; border-left: 1px solid #e2e8f0; background: #f0f7ff; color: #718096; font-style: italic;">"Secondary market; oversupply"</div>
+        </div>
+
+    </div>
+</div>
 
 <div class="callout insight">
     <div class="callout-title">Pattern Recognition</div>
@@ -1470,9 +1663,10 @@
 
 <div class="key-takeaway">
     <h4>The Lesson for Allocators</h4>
-    <p>The presence of discomfort and uncertainty is not disqualifying - <em>if</em> the risk is of the same structural type that has preceded real wins. This does not mean The Bend will succeed because Harbor Point, Durham, or Cincinnati succeeded. It means that if you reject The Bend solely because it feels risky, you would have rejected each of these opportunities for similar reasons - and missed significant value creation.</p>
+    <p>The presence of discomfort and uncertainty is not disqualifying—<em>if</em> the risk is of the same structural type that has preceded real wins. This does not mean The Bend will succeed because Harbor Point, Durham, or Cincinnati succeeded. It means that if you reject The Bend solely because it feels risky, you would have rejected each of these opportunities for similar reasons—and missed significant value creation.</p>
     <p style="margin-top: 15px; margin-bottom: 0;">The question is not "is this risky?" The question is "is this the right kind of risk for my portfolio and return requirements?" And critically: does The Bend have access to the creative capital structures (TIF, tax credits, corporate commitment) that enabled peer-city transformations?</p>
 </div>
+
 
 <div class="section-break"></div>
 
@@ -1523,10 +1717,10 @@
 
 <h2>Decision Framework</h2>
 
-<div class="decision-matrix">
-    <div class="go-box">
-        <h4>Conditions for Serious Consideration</h4>
-        <ul>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin: 25px 0;">
+    <div style="padding: 25px; border: 1px solid #e2e8f0; background: #f7fafc;">
+        <h4 style="margin-top: 0; color: var(--primary); font-size: 0.9em; text-transform: uppercase; letter-spacing: 0.03em;">Conditions for Serious Consideration</h4>
+        <ul style="margin-bottom: 0; color: #4a5568;">
             <li>10+ year time horizon with patience for extended holds</li>
             <li>Check size that represents acceptable concentration risk</li>
             <li>Ability to underwrite and monitor the market quarterly</li>
@@ -1536,9 +1730,9 @@
             <li>Comfort with illiquidity and limited secondary market</li>
         </ul>
     </div>
-    <div class="no-go-box">
-        <h4>Conditions for Passing</h4>
-        <ul>
+    <div style="padding: 25px; border: 1px solid #e2e8f0; background: #fafafa;">
+        <h4 style="margin-top: 0; color: #718096; font-size: 0.9em; text-transform: uppercase; letter-spacing: 0.03em;">Conditions for Passing</h4>
+        <ul style="margin-bottom: 0; color: #4a5568;">
             <li>Need liquidity within 5 years</li>
             <li>Return hurdle requires certainty (this is not certain)</li>
             <li>Portfolio already overweight secondary markets</li>
@@ -1648,16 +1842,41 @@
 
 <h2>Key Contacts</h2>
 
-<table>
-    <thead>
-        <tr><th>Entity</th><th>Purpose</th><th>Contact</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>Hill Partners (Retail Leasing)</td><td>Retail opportunities, project status</td><td>Robert Spratt: rspratt@hillpartnersinc.com, 704.571.3766</td></tr>
-        <tr><td>River City Company</td><td>Downtown development overview</td><td>rivercitycompany.com</td></tr>
-        <tr><td>Chattanooga Chamber</td><td>Economic development data</td><td>chattanoogachamber.com</td></tr>
-    </tbody>
-</table>
+<p>The following contacts represent potential entry points for allocators seeking exposure to The Bend or adjacent Chattanooga opportunities. This is not an endorsement—conduct independent diligence on all parties.</p>
+
+<h3>Developer (The Bend)</h3>
+
+<p><strong>Urban Story Ventures</strong> — Master developer of The Bend. Manages several hundred million in assets across office, medical, retail, and industrial (~3M SF). Jimmy White (President/CEO) leads the firm. For project inquiries or partnership discussions, contact JP Evans (Director of Leasing) for commercial space. <em>735 Broad St, Suite 1100, Chattanooga, TN 37402. (423) 521-3268. urbanstoryventures.com</em></p>
+
+<p><strong>Hill Partners, Inc.</strong> — Charlotte-based retail development partner handling commercial leasing for The Bend (300,000+ SF retail/entertainment). For retail leasing opportunities and project status, contact Robert Spratt, Bill Rooney, or Sara Hogan. <em>rspratt@hillpartnersinc.com, (704) 571-3766. hillpartnersinc.com</em></p>
+
+<h3>Active Capital Partners (Chattanooga Market)</h3>
+
+<p><strong>American South Capital Partners (ASCP)</strong> — Joint venture between SDS Capital Group (LA) and Vintage Realty Company (Shreveport). Provides preferred equity and equity for affordable/workforce housing across 10 Southern states. Recently closed American South Real Estate Fund III at $60M first round. Deployed $24M to The Atlantic Companies for 702 Manufacturers Road (278 units, Northshore). Partnered with Invest Chattanooga for 50/50 co-investment on mixed-income projects. Key contacts: Tyler Epps (EVP, Originations), David Alexander (Managing Partner), Deborah La Franchi (Founder/CEO, SDS Capital). <em>asref.com, sds.capital, vintagerealty.com</em></p>
+
+<p><strong>Invest Chattanooga</strong> — City-backed nonprofit housing investor with $20M fund for mixed-income development. Projects must dedicate 30%+ units as affordable. Actively seeking developer proposals for co-investment. Matt Bedsole (CEO) leads the organization. Fund projected to catalyze $400M in development over 20 years. <em>investchattanooga.org, hci@chattanooga.gov</em></p>
+
+<p><strong>The Atlantic Companies</strong> — Atlanta-based developer with active Chattanooga pipeline (702 Manufacturers Road, 278 units on Tennessee River, Q4 2027 delivery). Principals Jim Meyer and Mack Reese lead the firm. Development principal Frank Reese has 25-year track record including $1.09B and 4,700+ units at Novare Group. May have capacity for LP capital on future phases. <em>atlantic-cos.com</em></p>
+
+<h3>Local Private Equity</h3>
+
+<p><strong>River Associates Investments</strong> — Chattanooga-based PE firm founded 1989, focused on lower middle-market ($3-12M EBITDA). Currently investing Fund VIII ($345M committed). 115+ transactions to date. Not real estate focused, but represents local institutional capital with potential co-investment interest in operating businesses adjacent to The Bend ecosystem. Mike Brookshire (Managing Partner), Mark Jones (Partner). <em>633 Chestnut St, Suite 1640, Chattanooga, TN 37450. (423) 755-0888. riverassociates.com</em></p>
+
+<h3>Local Sponsors & Brokers</h3>
+
+<p><strong>Rise Partners</strong> — Chattanooga and Charlotte-based CRE firm with development, acquisitions, brokerage, and property management capabilities. Potential local sponsor for smaller adjacent plays. <em>risepartners.net</em></p>
+
+<p><strong>Pointe Commercial Real Estate</strong> — Full-service brokerage specializing in Chattanooga, Cleveland, Dalton (GA), and Huntsville (AL). Good source for off-market adjacent opportunities and local market intelligence. <em>pointecre.com</em></p>
+
+<p><strong>West Brow Development</strong> — Local multifamily developer with experience in Chattanooga market. Potential sponsor for value-add plays in surrounding neighborhoods. <em>westbrowdevelop.com</em></p>
+
+<h3>Market Intelligence</h3>
+
+<p><strong>River City Company</strong> — Downtown development nonprofit. Good source for Chattanooga urban development pipeline and public-private partnership opportunities. <em>rivercitycompany.com</em></p>
+
+<p><strong>Chattanooga Area Chamber of Commerce</strong> — Economic development data, business climate reports, and employer recruitment information. <em>chattanoogachamber.com</em></p>
+
+<p><strong>Choose Chattanooga (Economic Development)</strong> — Official economic development arm. Tracks incentive programs, site selection data, and employer announcements. <em>choosechatt.com</em></p>
 
 <div class="section-break"></div>
 
@@ -1733,19 +1952,14 @@
 
 <h2>Image Credits</h2>
 
-<table>
-    <thead>
-        <tr><th>Figure</th><th>Description</th><th>Source/Credit</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>Figure 1</td><td>Regional context map with trade area rings</td><td>Hill Partners, Inc.</td></tr>
-        <tr><td>Figure 2</td><td>High-resolution satellite view</td><td>Google Earth, 2024</td></tr>
-        <tr><td>Figure 3</td><td>Downtown amenity map</td><td>Hill Partners, Inc. / Urban Story Ventures</td></tr>
-        <tr><td>Figure 4</td><td>Master plan (color-coded program)</td><td>Hill Partners, Inc. / Dover, Kohl & Partners</td></tr>
-        <tr><td>Figure 5</td><td>Aerial rendering (conceptual)</td><td>Hill Partners, Inc. / Urban Story Ventures</td></tr>
-        <tr><td>Figure 6</td><td>Development phase alignment (4-city comparison)</td><td>Author analysis based on cited sources</td></tr>
-    </tbody>
-</table>
+<div style="font-size: 0.95em; line-height: 1.8;">
+    <p style="margin-bottom: 8px;"><strong>Figure 1:</strong> Regional context map with trade area rings. <em>Source: Hill Partners, Inc.</em></p>
+    <p style="margin-bottom: 8px;"><strong>Figure 2:</strong> High-resolution satellite view. <em>Source: Google Earth, 2024.</em></p>
+    <p style="margin-bottom: 8px;"><strong>Figure 3:</strong> Downtown amenity map. <em>Source: Hill Partners, Inc. / Urban Story Ventures.</em></p>
+    <p style="margin-bottom: 8px;"><strong>Figure 4:</strong> Master plan (color-coded program). <em>Source: Hill Partners, Inc. / Dover, Kohl & Partners.</em></p>
+    <p style="margin-bottom: 8px;"><strong>Figure 5:</strong> Aerial rendering (conceptual). <em>Source: Hill Partners, Inc. / Urban Story Ventures.</em></p>
+    <p style="margin-bottom: 8px;"><strong>Figure 6:</strong> Development phase alignment (4-city comparison). <em>Source: Author analysis based on cited sources.</em></p>
+</div>
 
 <p class="source-note">Master plan and renderings are conceptual illustrations only. Actual development may differ significantly in timing, scale, and design.</p>
 
@@ -1753,10 +1967,8 @@
 
 <div style="background: #f7fafc; border: 1px solid #e2e8f0; padding: 25px; margin: 30px 0;">
     <h4 style="margin-top: 0; color: #1a365d;">Document Information</h4>
-    <p><strong>Version:</strong> 9.0</p>
     <p><strong>Prepared:</strong> January 2026</p>
     <p><strong>Audience:</strong> Institutional LPs and family offices evaluating early-cycle allocation</p>
-    <p><strong>Revision Notes:</strong> v9.0 - CIO-directed refinement pass: (1) Growth thesis reframed as gradient (slowing → stagnation → reversal) vs. binary pass/fail; (2) Term definitions added inline (Primary Trade Area, CSA); (3) Key Players section redesigned as "Credibility Stack" SVG visualization showing public-to-private commitment sequence; (4) Harbor Point "Who Made Money" table replaced with timeline visualization emphasizing entry timing and value creation arc; (5) Part 5 Check Sizes redesigned as visual "Capital Access Gates" showing tier-based access levels; (6) Harbor Point sourcing strengthened with specific citations (items 21-27). v8.0 retained: Figure 6 visual fixes. v7.0 retained: peer-city case studies, Works Cited section.</p>
     <p style="margin-bottom: 0;"><strong>Disclaimer:</strong> This document is for informational and analytical purposes only. It is not investment advice, an offering memorandum, or a solicitation. All figures should be independently verified. Past performance of comparable projects does not guarantee future results. The author has no financial relationship with any entities mentioned.</p>
 </div>
 
